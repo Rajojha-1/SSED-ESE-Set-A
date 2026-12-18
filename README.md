@@ -220,6 +220,8 @@ Best of Luck
 # Implementation, Setup & Verification Documentation
 
 ## 1. Application & Monitoring URLs
+* **Docker Hub Backend Image:** `rajojha1/bookstore-backend:1.0.0` (https://hub.docker.com/r/rajojha1/bookstore-backend)
+* **Docker Hub Frontend Image:** `rajojha1/bookstore-frontend:1.0.0` (https://hub.docker.com/r/rajojha1/bookstore-frontend)
 * **Online Bookstore Frontend (Port-Forward):** `http://localhost:8080`
 * **Online Bookstore Frontend (NodePort):** `http://<MINIKUBE_IP>:30080`
 * **Backend Health Endpoint:** `http://localhost:8080/health` (via Nginx/backend)
@@ -229,15 +231,15 @@ Best of Luck
 
 ## 2. Q1 — Build, Push & Kubernetes Deployment
 ```bash
-# Build and tag images
-docker build -t localhost:5000/bookstore-backend:1.0.0 ./backend
-docker build -t localhost:5000/bookstore-frontend:1.0.0 ./frontend
-docker push localhost:5000/bookstore-backend:1.0.0
-docker push localhost:5000/bookstore-frontend:1.0.0
+# Build, tag, and push images to Docker Hub
+docker build -t rajojha1/bookstore-backend:1.0.0 ./backend
+docker build -t rajojha1/bookstore-frontend:1.0.0 ./frontend
+docker push rajojha1/bookstore-backend:1.0.0
+docker push rajojha1/bookstore-frontend:1.0.0
 
 # Load into Minikube and deploy
-minikube image load localhost:5000/bookstore-backend:1.0.0
-minikube image load localhost:5000/bookstore-frontend:1.0.0
+minikube image load rajojha1/bookstore-backend:1.0.0
+minikube image load rajojha1/bookstore-frontend:1.0.0
 kubectl apply -f ./k8s
 
 # Verify resources
